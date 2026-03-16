@@ -16,6 +16,9 @@ type Definition struct {
 	EntityIDsFunc      func(proto.Message) []string
 	WorkflowIDFromArgs func(tenantID string, entityIDs []string) string
 
+	// Driver constructor (set by application code, e.g. SetDriverConstructor)
+	DriverConstructor func(deps any) any
+
 	// Runtime fields (set when driver is bound)
 	ActivityMain    any
 	WorkflowFunc    any

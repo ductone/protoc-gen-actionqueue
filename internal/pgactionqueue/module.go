@@ -325,6 +325,18 @@ func (m *Module) generateMessage(code *jen.File, msg pgs.Message) {
 		})),
 	)
 	code.Line()
+
+	// Generate SetDriverConstructor function
+	code.Comment(fmt.Sprintf("%sSetDriverConstructor sets the driver constructor on the registered %s definition.", pascalName, queueName))
+	code.Func().Id(pascalName+"SetDriverConstructor").Params(
+		jen.Id("fn").Func().Params(jen.Id("deps").Any()).Any(),
+	).Block(
+		jen.Id("def").Op(":=").Qual("github.com/ductone/protoc-gen-actionqueue/pkg/actionqueue", "Get").Call(jen.Id(pascalName+"Name")),
+		jen.If(jen.Id("def").Op("!=").Nil()).Block(
+			jen.Id("def").Dot("DriverConstructor").Op("=").Id("fn"),
+		),
+	)
+	code.Line()
 }
 
 func (m *Module) generateWorkflowIDArgs(msg pgs.Message, fieldNames []string) []jen.Code {

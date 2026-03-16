@@ -58,6 +58,14 @@ func UserSyncQueueDefinition() *actionqueue.Definition {
 	}
 }
 
+// UserSyncQueueSetDriverConstructor sets the driver constructor on the registered user-sync-queue definition.
+func UserSyncQueueSetDriverConstructor(fn func(deps any) any) {
+	def := actionqueue.Get(UserSyncQueueName)
+	if def != nil {
+		def.DriverConstructor = fn
+	}
+}
+
 func init() {
 	actionqueue.Register(UserSyncQueueDefinition())
 }
