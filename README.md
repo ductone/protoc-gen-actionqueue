@@ -5,7 +5,7 @@ A protoc plugin that generates action queue registration code from proto annotat
 ## Installation
 
 ```bash
-go install github.com/jirwin/protoc-gen-actionqueue@latest
+go install github.com/ductone/protoc-gen-actionqueue@latest
 ```
 
 ## Usage

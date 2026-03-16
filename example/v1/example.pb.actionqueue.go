@@ -5,7 +5,7 @@ package v1
 
 import (
 	"fmt"
-	actionqueue "github.com/jirwin/protoc-gen-actionqueue/pkg/actionqueue"
+	actionqueue "github.com/ductone/protoc-gen-actionqueue/pkg/actionqueue"
 	proto "google.golang.org/protobuf/proto"
 )
 
@@ -34,6 +34,14 @@ func UserSyncActionEntityIDs(action proto.Message) []string {
 // UserSyncQueueWorkflowIDFromArgs constructs a workflow ID from individual arguments.
 func UserSyncQueueWorkflowIDFromArgs(tenantID string, entityIDs []string) string {
 	return fmt.Sprintf("user-sync-queue:%s:%s", tenantID, entityIDs[0])
+}
+
+// UserSyncActionPKTemplate creates a PK template for listing actions.
+func UserSyncActionPKTemplate(tenantID string, entityIDs []string) *UserSyncAction {
+	return &UserSyncAction{
+		TenantId: tenantID,
+		UserId:   entityIDs[0],
+	}
 }
 
 // UserSyncQueueDefinition creates an actionqueue.Definition for the user-sync-queue queue.

@@ -6,7 +6,7 @@ import (
 	"google.golang.org/protobuf/types/descriptorpb"
 	"google.golang.org/protobuf/types/pluginpb"
 
-	"github.com/jirwin/protoc-gen-actionqueue/internal/pgactionqueue"
+	"github.com/ductone/protoc-gen-actionqueue/internal/pgactionqueue"
 )
 
 func main() {

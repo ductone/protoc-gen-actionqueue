@@ -10,7 +10,7 @@ import (
 	pgsgo "github.com/lyft/protoc-gen-star/v2/lang/go"
 	"google.golang.org/protobuf/proto"
 
-	actionqueuepb "github.com/jirwin/protoc-gen-actionqueue/actionqueue/v1"
+	actionqueuepb "github.com/ductone/protoc-gen-actionqueue/actionqueue/v1"
 )
 
 const (
@@ -218,7 +218,7 @@ func (m *Module) generateMessage(code *jen.File, msg pgs.Message) {
 	}
 	sprintfArgs = append(sprintfArgs, m.generateWorkflowIDArgs(msg, workflowIDFields)...)
 
-	code.Func().Id(msgName + "WorkflowID").Params(
+	code.Func().Id(msgName+"WorkflowID").Params(
 		jen.Id("action").Qual("google.golang.org/protobuf/proto", "Message"),
 	).String().Block(
 		jen.Id("a").Op(":=").Id("action").Assert(jen.Op("*").Id(msgName)),
@@ -231,7 +231,7 @@ func (m *Module) generateMessage(code *jen.File, msg pgs.Message) {
 	code.Func().Id(msgName + "TenantID").Params(
 		jen.Id("action").Qual("google.golang.org/protobuf/proto", "Message"),
 	).String().Block(
-		jen.Return(jen.Id("action").Assert(jen.Op("*").Id(msgName)).Dot("Get"+toPascalCase(tenantField)).Call()),
+		jen.Return(jen.Id("action").Assert(jen.Op("*").Id(msgName)).Dot("Get" + toPascalCase(tenantField)).Call()),
 	)
 	code.Line()
 
@@ -276,7 +276,7 @@ func (m *Module) generateMessage(code *jen.File, msg pgs.Message) {
 	allFromArgsSprintfArgs := []jen.Code{jen.Lit(fromArgsFmt)}
 	allFromArgsSprintfArgs = append(allFromArgsSprintfArgs, fromArgsSprintfArgs...)
 
-	code.Func().Id(pascalName + "WorkflowIDFromArgs").Params(
+	code.Func().Id(pascalName+"WorkflowIDFromArgs").Params(
 		jen.Id("tenantID").String(),
 		jen.Id("entityIDs").Index().String(),
 	).String().Block(
@@ -300,7 +300,7 @@ func (m *Module) generateMessage(code *jen.File, msg pgs.Message) {
 			argIdx++
 		}
 	}
-	code.Func().Id(msgName + "PKTemplate").Params(
+	code.Func().Id(msgName+"PKTemplate").Params(
 		jen.Id("tenantID").String(),
 		jen.Id("entityIDs").Index().String(),
 	).Op("*").Id(msgName).Block(
@@ -311,10 +311,10 @@ func (m *Module) generateMessage(code *jen.File, msg pgs.Message) {
 	// Generate zero-arg Definition factory function
 	code.Comment(fmt.Sprintf("%sDefinition creates an actionqueue.Definition for the %s queue.", pascalName, queueName))
 	code.Comment("Runtime fields (ActivityMain, WorkflowFunc, ActivityOptions) are set when a driver is bound.")
-	code.Func().Id(pascalName + "Definition").Params().Op("*").Qual(
-		"github.com/jirwin/protoc-gen-actionqueue/pkg/actionqueue", "Definition",
+	code.Func().Id(pascalName+"Definition").Params().Op("*").Qual(
+		"github.com/ductone/protoc-gen-actionqueue/pkg/actionqueue", "Definition",
 	).Block(
-		jen.Return(jen.Op("&").Qual("github.com/jirwin/protoc-gen-actionqueue/pkg/actionqueue", "Definition").Values(jen.Dict{
+		jen.Return(jen.Op("&").Qual("github.com/ductone/protoc-gen-actionqueue/pkg/actionqueue", "Definition").Values(jen.Dict{
 			jen.Id("Name"):               jen.Id(pascalName + "Name"),
 			jen.Id("Signal"):             jen.Id(pascalName + "Signal"),
 			jen.Id("ActionProto"):        jen.Op("&").Id(msgName).Values(),
@@ -353,7 +353,7 @@ func (m *Module) generateInit(code *jen.File, messages []pgs.Message) {
 		pascalName := toPascalCase(ext.Name)
 
 		stmts = append(stmts,
-			jen.Qual("github.com/jirwin/protoc-gen-actionqueue/pkg/actionqueue", "Register").Call(
+			jen.Qual("github.com/ductone/protoc-gen-actionqueue/pkg/actionqueue", "Register").Call(
 				jen.Id(pascalName+"Definition").Call(),
 			),
 		)

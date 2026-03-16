@@ -7,7 +7,7 @@
 package v1
 
 import (
-	_ "github.com/jirwin/protoc-gen-actionqueue/actionqueue/v1"
+	_ "github.com/ductone/protoc-gen-actionqueue/actionqueue/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -93,7 +93,7 @@ const file_v1_example_proto_rawDesc = "" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1f\n" +
 	"\vsync_reason\x18\x03 \x01(\tR\n" +
 	"syncReason:R\xe2\xbb\x03N\n" +
-	"\x0fuser-sync-queue\x12\x1csignal:start:user-sync-queue\x1a\ttenant_id\x1a\auser_id\"\ttenant_idB5Z3github.com/jirwin/protoc-gen-actionqueue/example/v1b\x06proto3"
+	"\x0fuser-sync-queue\x12\x1csignal:start:user-sync-queue\x1a\ttenant_id\x1a\auser_id\"\ttenant_idB6Z4github.com/ductone/protoc-gen-actionqueue/example/v1b\x06proto3"
 
 var (
 	file_v1_example_proto_rawDescOnce sync.Once

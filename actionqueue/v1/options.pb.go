@@ -123,7 +123,7 @@ const file_actionqueue_v1_options_proto_rawDesc = "" +
 	"\x06signal\x18\x02 \x01(\tR\x06signal\x12,\n" +
 	"\x12workflow_id_fields\x18\x03 \x03(\tR\x10workflowIdFields\x12&\n" +
 	"\x0ftenant_id_field\x18\x04 \x01(\tR\rtenantIdField:X\n" +
-	"\x06action\x12\x1f.google.protobuf.MessageOptions\x18\xbc7 \x01(\v2\x1e.actionqueue.v1.MessageOptionsR\x06actionB9Z7github.com/jirwin/protoc-gen-actionqueue/actionqueue/v1b\x06proto3"
+	"\x06action\x12\x1f.google.protobuf.MessageOptions\x18\xbc7 \x01(\v2\x1e.actionqueue.v1.MessageOptionsR\x06actionB:Z8github.com/ductone/protoc-gen-actionqueue/actionqueue/v1b\x06proto3"
 
 var (
 	file_actionqueue_v1_options_proto_rawDescOnce sync.Once

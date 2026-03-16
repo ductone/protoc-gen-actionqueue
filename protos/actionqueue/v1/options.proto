@@ -4,7 +4,7 @@ package actionqueue.v1;
 
 import "google/protobuf/descriptor.proto";
 
-option go_package = "github.com/jirwin/protoc-gen-actionqueue/actionqueue/v1";
+option go_package = "github.com/ductone/protoc-gen-actionqueue/actionqueue/v1";
 
 // MessageOptions marks a message as an action queue action proto and configures generation.
 message MessageOptions {
